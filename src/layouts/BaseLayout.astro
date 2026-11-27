@@ -1,0 +1,80 @@
+---
+import '@/styles/global.css';
+import SEOHead from '@/components/SEOHead.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <SEOHead {...props} />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="返回顶部"
+      class="fixed bottom-6 right-6 z-40 hidden h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 hover:bg-brand-500 transition-all"
+    >
+      ↑
+    </button>
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+          if (!btn) return;
+          const show = window.scrollY > 400;
+          btn.classList.toggle('hidden', !show);
+          btn.classList.toggle('flex', show);
+        });
+        btn?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('.copy-coupon-btn').forEach((copyBtn) => {
+          copyBtn.addEventListener('click', async () => {
+            const code = copyBtn.getAttribute('data-copy');
+            if (!code) return;
+            try {
+              await navigator.clipboard.writeText(code);
+              const span = copyBtn.querySelector('span');
+              if (span) {
+                const prev = span.textContent;
+                span.textContent = '已复制!';
+                setTimeout(() => {
+                  span.textContent = prev;
+                }, 1500);
+              }
+            } catch {}
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

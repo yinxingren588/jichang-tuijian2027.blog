@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Zap, ArrowUpRight } from 'lucide-astro';
+
+const airports = (await getCollection('airports')).sort(
+  (a, b) => a.data.rank2027 - b.data.rank2027
+);
+
+const tiers = ['旗舰专线', '高性价比', 'AI与流媒体特化', '轻量备用'] as const;
+---
+
+<BaseLayout
+  title="2027 机场官方直达入口与套餐总览"
+  description="按定位分层整理 34 家 2027 推荐机场的官方注册直达入口、月付起价与流量配额。"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-12">
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300">
+        <Zap class="h-3.5 w-3.5" />
+        官方安全直达
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        2027 机场官方入口与套餐一览
+      </h1>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+        按四大使用定位分类整理全站 34 家机场，点击即可直达官方注册页或查看完整评测。
+      </p>
+    </header>
+
+    <div class="space-y-10">
+      {tiers.map((tier) => {
+        const list = airports.filter((a) => a.data.tier === tier);
+        return (
+          <section class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">{tier}</h2>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                共 {list.length} 家
+              </span>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {list.map((a) => {
+                const slug = a.id.replace(/\.(md|mdx)$/, '');
+                return (
+                  <div class="glass-card rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400">#{a.data.rank2027}</span>
+                        <a
+                          href={`/airports/${slug}`}
+                          class="font-bold text-sm text-slate-900 dark:text-white truncate hover:text-brand-600 dark:hover:text-brand-400"
+                        >
+                          {a.data.name}
+                        </a>
+                      </div>
+                      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {a.data.lineType} · {a.data.startingPrice} ({a.data.minTraffic})
+                      </p>
+                      {a.data.couponCode && (
+                        <span class="mt-1.5 inline-block rounded border border-dashed border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] font-mono font-bold text-amber-700 dark:text-amber-300">
+                          优惠码: {a.data.couponCode}
+                        </span>
+                      )}
+                    </div>
+                    {a.data.officialUrl && (
+                      <a
+                        href={a.data.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        class="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-500 shrink-0"
+                      >
+                        <span>官网</span>
+                        <ArrowUpRight class="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

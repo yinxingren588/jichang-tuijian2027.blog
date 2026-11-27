@@ -1,0 +1,250 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Wrench, Calculator, Code2, ExternalLink, ShieldCheck } from 'lucide-astro';
+
+const externalTools = [
+  {
+    title: 'IP 纯净度与原生归属查询 (ip.sb)',
+    desc: '快速检查当前节点出口 IPv4 / IPv6 归属地与 ASN 运营商信息，判断是否被识别为机房 IP。',
+    url: 'https://ip.sb/',
+  },
+  {
+    title: 'DNS 泄露检测 (dnsleaktest)',
+    desc: '验证本地浏览器的 DNS 解析是否已正确通过代理节点发出，防止真实宽带 DNS 泄露。',
+    url: 'https://www.dnsleaktest.com/',
+  },
+  {
+    title: '全球三网连通性测试 (ping.pe)',
+    desc: '查看目标服务器在中国电信、联通、移动各省节点的实时丢包率与路由延迟。',
+    url: 'https://ping.pe/',
+  },
+];
+---
+
+<BaseLayout
+  title="2027 实用工具箱（流量比价 / Base64 编解码）"
+  description="纯前端本地运行的机场流量单价计算器、Base64 订阅内容编解码工具及常用网络诊断入口。"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-12">
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300">
+        <Wrench class="h-3.5 w-3.5" />
+        纯前端本地工具
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        机场实用工具箱
+      </h1>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        所有计算与编解码均在您的浏览器本地完成，<strong>绝不上传任何订阅链接或节点数据</strong>。
+      </p>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Per-GB Price Calculator -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
+            <Calculator class="h-5 w-5" />
+          </span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">机场每 G 流量成本计算器</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">快速对比不同套餐的真实性价比</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label for="calc-price" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              套餐价格 (元)
+            </label>
+            <input
+              id="calc-price"
+              type="number"
+              min="1"
+              step="0.1"
+              value="20"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white"
+            />
+          </div>
+          <div>
+            <label for="calc-traffic" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              包含流量 (GB)
+            </label>
+            <input
+              id="calc-traffic"
+              type="number"
+              min="1"
+              step="1"
+              value="150"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white"
+            />
+          </div>
+          <div>
+            <label for="calc-mult" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              常用节点倍率
+            </label>
+            <input
+              id="calc-mult"
+              type="number"
+              min="0.1"
+              step="0.1"
+              value="1"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 rounded-xl bg-slate-100/90 dark:bg-slate-800/60 p-4">
+          <div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 block">实际可用流量</span>
+            <strong id="res-effective" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 block">
+              150.0 GB
+            </strong>
+          </div>
+          <div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 block">折合每 GB 成本</span>
+            <strong id="res-per-gb" class="text-xl font-extrabold text-brand-600 dark:text-brand-400 mt-0.5 block">
+              ¥0.133 / GB
+            </strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Base64 Encoder/Decoder -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <Code2 class="h-5 w-5" />
+            </span>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Base64 本地编解码</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">查看订阅明文节点列表</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            <ShieldCheck class="h-3.5 w-3.5" />
+            离线安全
+          </span>
+        </div>
+
+        <textarea
+          id="b64-input"
+          rows="4"
+          placeholder="粘贴 Base64 编码字符串或普通文本..."
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+        ></textarea>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            id="b64-decode"
+            type="button"
+            class="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-500 transition-colors"
+          >
+            解码 (Decode)
+          </button>
+          <button
+            id="b64-encode"
+            type="button"
+            class="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            编码 (Encode)
+          </button>
+          <button
+            id="b64-clear"
+            type="button"
+            class="rounded-xl px-3 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+          >
+            清空
+          </button>
+        </div>
+
+        <textarea
+          id="b64-output"
+          rows="4"
+          readonly
+          placeholder="输出结果将显示在这里..."
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-950/60 p-3 text-xs font-mono text-slate-800 dark:text-slate-200"
+        ></textarea>
+      </section>
+    </div>
+
+    <!-- External Network Diagnostics -->
+    <section>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-5">常用网络诊断工具导航</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {externalTools.map((t) => (
+          <a
+            href={t.url}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="glass-card rounded-2xl p-6 hover:border-brand-400/70 transition-all group block"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                {t.title}
+              </h3>
+              <ExternalLink class="h-4 w-4 text-slate-400 shrink-0" />
+            </div>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {t.desc}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const priceEl = document.getElementById('calc-price');
+    const trafficEl = document.getElementById('calc-traffic');
+    const multEl = document.getElementById('calc-mult');
+    const resEff = document.getElementById('res-effective');
+    const resPerGb = document.getElementById('res-per-gb');
+
+    function updateCalc() {
+      const price = parseFloat(priceEl?.value || '0');
+      const traffic = parseFloat(trafficEl?.value || '0');
+      const mult = parseFloat(multEl?.value || '1');
+      if (price > 0 && traffic > 0 && mult > 0) {
+        const eff = traffic / mult;
+        const perGb = price / eff;
+        if (resEff) resEff.textContent = `${eff.toFixed(1)} GB`;
+        if (resPerGb) resPerGb.textContent = `¥${perGb.toFixed(3)} / GB`;
+      }
+    }
+
+    priceEl?.addEventListener('input', updateCalc);
+    trafficEl?.addEventListener('input', updateCalc);
+    multEl?.addEventListener('input', updateCalc);
+
+    const b64In = document.getElementById('b64-input');
+    const b64Out = document.getElementById('b64-output');
+    document.getElementById('b64-decode')?.addEventListener('click', () => {
+      try {
+        const raw = (b64In?.value || '').trim();
+        const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+        if (b64Out) b64Out.value = new TextDecoder().decode(bytes);
+      } catch {
+        if (b64Out) b64Out.value = '解码失败：请确认输入了合法的 Base64 字符串。';
+      }
+    });
+    document.getElementById('b64-encode')?.addEventListener('click', () => {
+      try {
+        const raw = b64In?.value || '';
+        const bytes = new TextEncoder().encode(raw);
+        let bin = '';
+        bytes.forEach((b) => (bin += String.fromCharCode(b)));
+        if (b64Out) b64Out.value = btoa(bin);
+      } catch {
+        if (b64Out) b64Out.value = '编码失败，请检查输入内容。';
+      }
+    });
+    document.getElementById('b64-clear')?.addEventListener('click', () => {
+      if (b64In) b64In.value = '';
+      if (b64Out) b64Out.value = '';
+    });
+  })();
+</script>

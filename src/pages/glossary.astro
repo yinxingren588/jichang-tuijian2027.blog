@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BookMarked } from 'lucide-astro';
+
+const terms = [
+  {
+    term: 'IEPL / IPLC 专线',
+    category: '线路架构',
+    desc: '国际以太网/电路内网专线，流量不过公网防火墙出口，延迟极低且晚高峰抗波动能力最强，是 2027 年高端机场的核心配置。',
+  },
+  {
+    term: 'BGP 中转',
+    category: '线路架构',
+    desc: '利用国内多线机房（电信/联通/移动三网优化入口）接力转发至海外服务器，性价比高，适合日常 4K 视频与网页浏览。',
+  },
+  {
+    term: 'Mihomo (Clash.Meta)',
+    category: '客户端内核',
+    desc: '目前 Clash Verge Rev、Mihomo Party、FlClash 等主流客户端所使用的现代开源内核，全面支持 Hysteria2、VLESS 与最新分流规则。',
+  },
+  {
+    term: 'Sing-box',
+    category: '客户端内核',
+    desc: '新一代跨平台通用代理内核，内存占用极低，原生支持全协议与高效 `.srs` 规则集。',
+  },
+  {
+    term: 'Hysteria2',
+    category: '传输协议',
+    desc: '基于 QUIC (UDP) 的高速传输协议，在弱网、校园网和高丢包环境下表现优异，但部分运营商可能对 UDP 限速。',
+  },
+  {
+    term: 'Trojan / Shadowsocks',
+    category: '传输协议',
+    desc: '在 IEPL/IPLC 专线机场中最常用的主力协议，延迟低、稳定性极高且几乎兼容所有路由器和客户端。',
+  },
+  {
+    term: 'TUN 模式（虚拟网卡）',
+    category: '客户端功能',
+    desc: '在系统底层创建虚拟网卡接管全部流量，解决命令行终端（Git/Docker）、桌面 AI 客户端与游戏不走系统代理的问题。',
+  },
+  {
+    term: 'Fake-IP',
+    category: 'DNS 机制',
+    desc: '客户端在本地立即返回虚拟 IP 给应用，避免本地 DNS 污染并加快网页打开速度。',
+  },
+  {
+    term: '节点倍率（Multiplier）',
+    category: '流量计费',
+    desc: '节点消耗流量的系数，如 `1x` 为正常扣费，`0.5x` 为半价扣费，`2x` 为双倍扣费。可使用工具箱中的每 G 计算器核算真实成本。',
+  },
+  {
+    term: '原生 IP / 住宅落地',
+    category: '解锁能力',
+    desc: '归属地纯净、未被标记为数据中心机房的出口 IP，可显著降低 ChatGPT、Claude 封号与 TikTok 限流风险。',
+  },
+];
+---
+
+<BaseLayout
+  title="2027 机场与代理技术术语词典"
+  description="新手必看：一页看懂 IEPL 专线、BGP 中转、Mihomo 内核、Hysteria2、TUN 模式、Fake-IP 与节点倍率等常见术语。"
+>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300">
+        <BookMarked class="h-3.5 w-3.5" />
+        百科词典
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        2027 机场与科学上网常用术语词典
+      </h1>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+        快速查阅评测报告和客户端设置中常见的专业名词。
+      </p>
+    </header>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {terms.map((item) => (
+        <article class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">{item.term}</h2>
+            <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+              {item.category}
+            </span>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {item.desc}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

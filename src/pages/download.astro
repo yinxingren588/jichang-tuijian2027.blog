@@ -1,0 +1,149 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Download, Monitor, Smartphone, Apple, Terminal, ShieldCheck, ExternalLink } from 'lucide-astro';
+
+const clients = [
+  {
+    name: 'Clash Verge Rev',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    kernel: 'Mihomo (Clash.Meta)',
+    protocols: 'SS / Trojan / VLESS / Hysteria2 / TUIC',
+    badge: '2027 桌面端首选',
+    desc: '开源免费的现代化 Clash 桌面客户端，内置最新 Mihomo 内核，支持 TUN 全局模式、规则分流与一键订阅更新。',
+    url: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+    tutorialHref: '/blog/clash-verge-rev-guide-2027',
+  },
+  {
+    name: 'Shadowrocket（小火箭）',
+    platforms: ['iOS', 'iPadOS', 'macOS (Apple Silicon)'],
+    kernel: '自研全协议内核',
+    protocols: 'SS / Trojan / VLESS / Hysteria2 / WireGuard',
+    badge: 'iOS 装机必备',
+    desc: 'iOS 生态最经典的代理客户端，需使用非国区 Apple ID 在 App Store 购买下载，支持扫码与一键导入机场订阅。',
+    url: 'https://apps.apple.com/app/shadowrocket/id932747118',
+    tutorialHref: '/blog/shadowrocket-ios-guide-2027',
+  },
+  {
+    name: 'Mihomo Party (Clash Party)',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    kernel: 'Mihomo (Clash.Meta)',
+    protocols: 'SS / Trojan / VLESS / Hysteria2',
+    badge: '轻量高颜值',
+    desc: '界面简洁直观的新生代桌面客户端，内置覆写规则与快捷 TUN 开关，适合不喜欢复杂配置的新手用户。',
+    url: 'https://github.com/mihomo-party-org/mihomo-party/releases',
+  },
+  {
+    name: 'v2rayN',
+    platforms: ['Windows', 'Linux'],
+    kernel: 'Xray-core / Sing-box / Mihomo',
+    protocols: 'VLESS / VMess / Trojan / SS / Hysteria2',
+    badge: 'Windows 极客经典',
+    desc: '老牌开源多内核代理工具，支持自由切换 Xray 与 Sing-box 内核，适合习惯极简托盘管理的用户。',
+    url: 'https://github.com/2dust/v2rayN/releases',
+  },
+  {
+    name: 'Sing-box (SFI / SFA / SFM)',
+    platforms: ['iOS', 'Android', 'macOS', 'Windows'],
+    kernel: 'sing-box',
+    protocols: '全协议原生支持',
+    badge: '2027 新一代统一内核',
+    desc: '性能极高的通用代理平台，官方提供 iOS / Android / macOS 客户端，内存占用低，对 Hysteria2 等新协议支持极佳。',
+    url: 'https://github.com/SagerNet/sing-box/releases',
+  },
+  {
+    name: 'FlClash / Clash Meta for Android',
+    platforms: ['Android'],
+    kernel: 'Mihomo (Clash.Meta)',
+    protocols: 'SS / Trojan / VLESS / Hysteria2',
+    badge: '安卓端推荐',
+    desc: '安卓端基于 Mihomo 内核的开源客户端，支持分应用代理（仅让海外 App 走代理，国内 App 直连）。',
+    url: 'https://github.com/chen08209/FlClash/releases',
+  },
+];
+---
+
+<BaseLayout
+  title="2027 科学上网客户端下载中心"
+  description="汇总 2027 年 Windows、macOS、iOS、Android 主流开源代理客户端（Clash Verge Rev、Shadowrocket、Sing-box、v2rayN）官方下载入口。"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-12">
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300">
+        <Download class="h-3.5 w-3.5" />
+        客户端下载中心
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        2027 主流代理客户端官方下载导航
+      </h1>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        强烈建议仅从下方列出的 **GitHub 官方仓库** 或 **App Store 正版页面** 下载客户端，避免使用来源不明的魔改版安装包。
+      </p>
+    </header>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {clients.map((c) => (
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">{c.name}</h2>
+              <span class="rounded-md bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:text-brand-300 shrink-0">
+                {c.badge}
+              </span>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {c.platforms.map((p) => (
+                <span class="inline-flex items-center gap-1 rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                  {p.includes('Windows') && <Monitor class="h-3 w-3" />}
+                  {p.includes('iOS') && <Apple class="h-3 w-3" />}
+                  {p.includes('Android') && <Smartphone class="h-3 w-3" />}
+                  {p.includes('Linux') && <Terminal class="h-3 w-3" />}
+                  {p}
+                </span>
+              ))}
+            </div>
+
+            <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {c.desc}
+            </p>
+
+            <div class="mt-4 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 p-3 text-xs space-y-1">
+              <div class="text-slate-500 dark:text-slate-400">
+                内核：<strong class="text-slate-800 dark:text-slate-200">{c.kernel}</strong>
+              </div>
+              <div class="text-slate-500 dark:text-slate-400">
+                协议：<span class="text-slate-800 dark:text-slate-200">{c.protocols}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2">
+            {c.tutorialHref ? (
+              <a
+                href={c.tutorialHref}
+                class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
+              >
+                查看配置教程
+              </a>
+            ) : (
+              <span class="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                <ShieldCheck class="h-3.5 w-3.5" />
+                开源/正版安全
+              </span>
+            )}
+
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-white transition-colors"
+            >
+              <span>前往下载</span>
+              <ExternalLink class="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

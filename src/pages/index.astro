@@ -1,0 +1,253 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AirportCard from '@/components/AirportCard.astro';
+import PostCard from '@/components/PostCard.astro';
+import AirportDirectory from '@/components/AirportDirectory.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { ShieldCheck, Gauge, Globe, ArrowRight, Sparkles } from 'lucide-astro';
+
+const allAirports = await getCollection('airports');
+const topAirports = [...allAirports]
+  .sort((a, b) => a.data.rank2027 - b.data.rank2027)
+  .slice(0, 3);
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latestPosts = allPosts.slice(0, 3);
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.title,
+    url: SITE_CONFIG.url,
+    description: SITE_CONFIG.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: SITE_CONFIG.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout jsonLd={homeJsonLd}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-brand-50/70 via-white to-slate-50 dark:from-brand-950/30 dark:via-slate-950 dark:to-slate-950">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 px-3.5 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300">
+          <Sparkles class="h-3.5 w-3.5" />
+          <span>2027 年度持续更新 · 晚高峰实测</span>
+        </div>
+
+        <h1 class="mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+          2027 优质机场推荐与
+          <span class="text-brand-600 dark:text-brand-400">深度实测指南</span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+          拒绝云评测与无脑吹捧。我们围绕 <strong class="text-slate-900 dark:text-white">IEPL/IPLC 专线稳定性</strong>、
+          <strong class="text-slate-900 dark:text-white">晚高峰 4K 流媒体</strong> 与
+          <strong class="text-slate-900 dark:text-white">ChatGPT / Claude 原生解锁</strong>，为你筛选 2027 年真正值得长期使用的机场与配置方案。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/airports"
+            class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-600/20 hover:bg-brand-500 transition-colors"
+          >
+            <span>查看 2027 机场总榜</span>
+            <ArrowRight class="h-4 w-4" />
+          </a>
+          <a
+            href="/quiz"
+            class="inline-flex items-center gap-2 rounded-xl border border-brand-300 dark:border-brand-700 bg-brand-50/70 dark:bg-brand-950/40 px-5 py-3 text-sm font-semibold text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors"
+          >
+            <span>30 秒智能选机场</span>
+          </a>
+          <a
+            href="/coupons"
+            class="inline-flex items-center gap-2 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/80 dark:bg-amber-950/40 px-5 py-3 text-sm font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors"
+          >
+            <span>领 2027 专属优惠码</span>
+          </a>
+          <a
+            href="/methodology"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          >
+            了解 2027 评测标准
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-slate-200/80 dark:border-slate-800/80">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
+              <Gauge class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">晚高峰真实压测</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">20:00–23:00 丢包与速率监控</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+              <Globe class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">流媒体与 AI 解锁</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Netflix / Disney+ / OpenAI</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400">
+              <ShieldCheck class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">支持月付先试后买</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">过滤只推年付的高风险站</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top 3 Recommended Airports -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          2027 精选推荐机场 Top 3
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          综合线路稳定性、晚高峰速率与流媒体/AI 解锁表现严选出的 2027 年度前三强。
+        </p>
+      </div>
+      <a
+        href="/airports"
+        class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0"
+      >
+        <span>查看完整对比表</span>
+        <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {topAirports.map((airport) => (
+        <AirportCard airport={airport} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Quick Scenarios -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-16">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/cheap-airports" class="glass-card rounded-2xl p-5 hover:border-brand-400/70 transition-all group">
+        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">性价比专区</span>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">
+          便宜高性价比机场
+        </h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">低月付 / 年付折算 ¥6~¥8/月 →</p>
+      </a>
+      <a href="/tags" class="glass-card rounded-2xl p-5 hover:border-brand-400/70 transition-all group">
+        <span class="text-xs font-bold text-brand-600 dark:text-brand-400">协议与解锁</span>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">
+          按协议 / AI 解锁找机场
+        </h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Trojan / Hysteria2 / ChatGPT →</p>
+      </a>
+      <a href="/download" class="glass-card rounded-2xl p-5 hover:border-brand-400/70 transition-all group">
+        <span class="text-xs font-bold text-amber-600 dark:text-amber-400">客户端中心</span>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">
+          全平台客户端下载
+        </h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Clash Verge / 小火箭 / Sing-box →</p>
+      </a>
+      <a href="/tools" class="glass-card rounded-2xl p-5 hover:border-brand-400/70 transition-all group">
+        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">本地安全工具</span>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">
+          每G比价 &amp; Base64 工具
+        </h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">离线编解码、IP/DNS 诊断 →</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive Comparison Matrix -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-20">
+    <div class="mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+        2027 机场横向对比矩阵
+      </h2>
+      <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+        支持按定位、线路架构与解锁需求实时筛选
+      </p>
+    </div>
+    <AirportDirectory airports={allAirports} />
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          最新评测报告与选购指南
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          涵盖 2027 协议趋势、防坑指南与多平台客户端配置教程
+        </p>
+      </div>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0"
+      >
+        <span>浏览全部文章</span>
+        <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {latestPosts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20">
+    <FaqAccordion />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('.copy-coupon-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const span = btn.querySelector('span');
+        if (span) {
+          const prev = span.textContent;
+          span.textContent = '已复制!';
+          setTimeout(() => {
+            span.textContent = prev;
+          }, 1500);
+        }
+      } catch {
+        // Clipboard permission denied fallback
+      }
+    });
+  });
+</script>

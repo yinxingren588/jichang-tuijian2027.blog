@@ -1,0 +1,159 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Sparkles } from 'lucide-astro';
+
+const airports = (await getCollection('airports')).sort(
+  (a, b) => a.data.rank2027 - b.data.rank2027
+);
+
+const quizData = airports.map((a) => ({
+  slug: a.id.replace(/\.(md|mdx)$/, ''),
+  name: a.data.name,
+  rank: a.data.rank2027,
+  rating: a.data.rating,
+  tier: a.data.tier,
+  lineType: a.data.lineType,
+  price: a.data.startingPrice,
+  priceNum: parseFloat(a.data.startingPrice.replace(/[^\d.]/g, '')) || 15,
+  traffic: a.data.minTraffic,
+  protocols: a.data.protocols,
+  unlocks: a.data.unlocks,
+  summary: a.data.summary,
+  url: a.data.officialUrl || `/airports/${a.id.replace(/\.(md|mdx)$/, '')}`,
+}));
+---
+
+<BaseLayout
+  title="2027 选机场智能向导（30 秒精准匹配）"
+  description="不知道 34 家机场怎么选？回答 3 个简单问题，根据用途、预算与协议偏好为您推荐最适合的 2027 机场。"
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+    <header class="text-center max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300">
+        <Sparkles class="h-3.5 w-3.5" />
+        智能选型向导
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        30 秒找到最适合你的 2027 机场
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        选择您的核心需求、预算区间与网络环境，系统将从全站 34 家机场中实时匹配 Top 3 方案。
+      </p>
+    </header>
+
+    <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div>
+          <label for="q-use" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
+            1. 您的核心用途
+          </label>
+          <select
+            id="q-use"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm font-medium text-slate-900 dark:text-white"
+          >
+            <option value="office">远程办公 / 稳定专线优先</option>
+            <option value="ai">ChatGPT / Claude / TikTok 解锁</option>
+            <option value="media">YouTube 4K / Netflix 日常娱乐</option>
+            <option value="backup">轻量查资料 / 备用节点库</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="q-budget" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
+            2. 每月预算上限
+          </label>
+          <select
+            id="q-budget"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm font-medium text-slate-900 dark:text-white"
+          >
+            <option value="15">¥15 / 月以内（高性价比）</option>
+            <option value="20">¥20 / 月以内（均衡之选）</option>
+            <option value="99" selected>不限预算（追求顶级专线）</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="q-proto" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
+            3. 网络环境偏好
+          </label>
+          <select
+            id="q-proto"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm font-medium text-slate-900 dark:text-white"
+          >
+            <option value="any">常规家庭/办公宽带</option>
+            <option value="hysteria2">校园网 / 弱网（优先 Hysteria2）</option>
+            <option value="trojan">兼容性优先（Trojan / SS）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-4">为您匹配的最佳方案 Top 3：</h2>
+        <div id="quiz-results" class="grid gap-4 md:grid-cols-3"></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline define:vars={{ quizData }}>
+  (function () {
+    const useSel = document.getElementById('q-use');
+    const budgetSel = document.getElementById('q-budget');
+    const protoSel = document.getElementById('q-proto');
+    const resEl = document.getElementById('quiz-results');
+
+    function match() {
+      const use = useSel?.value || 'office';
+      const maxPrice = parseFloat(budgetSel?.value || '99');
+      const proto = protoSel?.value || 'any';
+
+      const scored = quizData.map((a) => {
+        let score = a.rating * 10;
+        if (a.priceNum <= maxPrice) score += 25;
+        else score -= (a.priceNum - maxPrice) * 3;
+
+        if (use === 'office' && a.tier === '旗舰专线') score += 20;
+        if (use === 'ai' && a.tier === 'AI与流媒体特化') score += 22;
+        if (use === 'media' && a.tier === '高性价比') score += 18;
+        if (use === 'backup' && a.tier === '轻量备用') score += 20;
+
+        if (proto === 'hysteria2' && a.protocols.includes('Hysteria2')) score += 15;
+        if (proto === 'trojan' && a.protocols.includes('Trojan')) score += 10;
+
+        return { ...a, matchScore: score };
+      });
+
+      scored.sort((x, y) => y.matchScore - x.matchScore);
+      const top3 = scored.slice(0, 3);
+
+      if (resEl) {
+        resEl.innerHTML = top3
+          .map(
+            (item, idx) => `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded bg-brand-600 px-2 py-0.5 text-[11px] font-bold text-white">匹配 #${idx + 1}</span>
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${item.rating.toFixed(1)} 分</span>
+              </div>
+              <h3 class="mt-2.5 text-base font-bold text-slate-900 dark:text-white">${item.name}</h3>
+              <p class="text-xs text-brand-600 dark:text-brand-400 font-medium mt-0.5">${item.tier} · ${item.lineType}</p>
+              <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${item.price} 起 (${item.traffic})</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-2">
+              <a href="/airports/${item.slug}" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline">查看评测</a>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer nofollow" class="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-500">直达官网</a>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+    }
+
+    useSel?.addEventListener('change', match);
+    budgetSel?.addEventListener('change', match);
+    protoSel?.addEventListener('change', match);
+    match();
+  })();
+</script>

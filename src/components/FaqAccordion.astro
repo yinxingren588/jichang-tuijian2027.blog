@@ -1,0 +1,29 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { ChevronDown } from 'lucide-astro';
+---
+
+<section class="mx-auto max-w-4xl">
+  <div class="text-center mb-8">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+      2027 机场选购常见问题 (FAQ)
+    </h2>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      整理新手与进阶用户在挑选 2027 年稳定机场时最常遇到的问题
+    </p>
+  </div>
+
+  <div class="space-y-3">
+    {SITE_CONFIG.faqs.map((faq) => (
+      <details class="group glass-card rounded-2xl p-5 open:border-brand-400/70 dark:open:border-brand-600/70 transition-colors">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
+          <span>{faq.q}</span>
+          <ChevronDown class="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 border-t border-slate-200/70 dark:border-slate-800/70 pt-3">
+          {faq.a}
+        </p>
+      </details>
+    ))}
+  </div>
+</section>

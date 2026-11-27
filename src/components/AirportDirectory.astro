@@ -1,0 +1,231 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight, Filter, RotateCcw, Search } from 'lucide-astro';
+
+interface Props {
+  airports: CollectionEntry<'airports'>[];
+}
+
+const { airports } = Astro.props;
+const sorted = [...airports].sort((a, b) => a.data.rank2027 - b.data.rank2027);
+const lineCategories = ['IEPL', 'IPLC', 'BGP', '双ISP'];
+const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
+---
+
+<div class="space-y-6" id="airport-directory">
+  <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="relative">
+        <Search class="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          id="filter-search"
+          type="search"
+          placeholder="搜索机场名称..."
+          aria-label="搜索机场名称"
+          class="w-44 sm:w-52 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-8 pr-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+        />
+      </div>
+
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+        <Filter class="h-4 w-4 text-brand-500" />
+        筛选：
+      </span>
+
+      <select
+        id="filter-tier"
+        aria-label="按定位筛选"
+        class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200"
+      >
+        <option value="all">全部定位</option>
+        {tiers.map((tier) => (
+          <option value={tier}>{tier}</option>
+        ))}
+      </select>
+
+      <select
+        id="filter-line"
+        aria-label="按线路类型筛选"
+        class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200"
+      >
+        <option value="all">全部线路</option>
+        {lineCategories.map((line) => (
+          <option value={line}>{line} 专线/优化</option>
+        ))}
+      </select>
+
+      <select
+        id="filter-unlock"
+        aria-label="按解锁需求筛选"
+        class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200"
+      >
+        <option value="all">全部解锁</option>
+        <option value="ChatGPT">支持 ChatGPT / AI</option>
+        <option value="Netflix">支持 Netflix</option>
+        <option value="TikTok">支持 TikTok</option>
+      </select>
+    </div>
+
+    <div class="flex items-center justify-between lg:justify-end gap-3">
+      <span class="text-xs text-slate-500 dark:text-slate-400">
+        共 <strong id="visible-count" class="text-slate-900 dark:text-white">{sorted.length}</strong> 家上榜机场
+      </span>
+      <button
+        id="reset-filters"
+        type="button"
+        class="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+      >
+        <RotateCcw class="h-3.5 w-3.5" />
+        重置
+      </button>
+    </div>
+  </div>
+
+  <div class="glass-card rounded-2xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <tr>
+            <th class="px-4 py-3.5">排名 / 名称</th>
+            <th class="px-4 py-3.5">定位</th>
+            <th class="px-4 py-3.5">线路架构</th>
+            <th class="px-4 py-3.5">主力协议</th>
+            <th class="px-4 py-3.5">月付起价</th>
+            <th class="px-4 py-3.5">综合评分</th>
+            <th class="px-4 py-3.5 text-right">操作</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800/80" id="airport-table-body">
+          {sorted.map((airport) => {
+            const slug = airport.id.replace(/\.(md|mdx)$/, '');
+            return (
+              <tr
+                class="airport-row hover:bg-slate-50/90 dark:hover:bg-slate-900/50 transition-colors"
+                data-name={airport.data.name.toLowerCase()}
+                data-tier={airport.data.tier}
+                data-line={airport.data.lineType}
+                data-unlocks={airport.data.unlocks.join(',')}
+              >
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-600 text-[11px] font-bold text-white">
+                      {airport.data.rank2027}
+                    </span>
+                    <div>
+                      <a
+                        href={`/airports/${slug}`}
+                        class="font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400"
+                      >
+                        {airport.data.name}
+                      </a>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">
+                        {airport.data.unlocks.slice(0, 3).join(' · ')}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="rounded-md bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 text-xs font-medium text-brand-700 dark:text-brand-300">
+                    {airport.data.tier}
+                  </span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-xs font-medium text-slate-700 dark:text-slate-200">
+                  {airport.data.lineType}
+                </td>
+                <td class="px-4 py-4 text-xs text-slate-600 dark:text-slate-300">
+                  {airport.data.protocols.join(' / ')}
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-xs font-semibold text-slate-900 dark:text-white">
+                  {airport.data.startingPrice}
+                  <span class="block text-[11px] font-normal text-slate-500 dark:text-slate-400">
+                    {airport.data.minTraffic}
+                  </span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400">
+                    {airport.data.rating.toFixed(1)}
+                  </span>
+                  <span class="text-xs text-slate-400"> / 10</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    {airport.data.officialUrl && (
+                      <a
+                        href={airport.data.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        class="inline-flex items-center gap-1 rounded-lg border border-brand-200 dark:border-brand-800 bg-brand-50/70 dark:bg-brand-950/40 px-2.5 py-1.5 text-xs font-semibold text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors"
+                      >
+                        官网
+                      </a>
+                    )}
+                    <a
+                      href={`/airports/${slug}`}
+                      class="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-white px-3 py-1.5 text-xs font-semibold text-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-white transition-colors"
+                    >
+                      评测
+                      <ArrowUpRight class="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <div id="empty-state" class="hidden py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+      没有符合当前筛选条件的机场，请尝试重置筛选条件。
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const searchInput = document.getElementById('filter-search');
+    const tierSelect = document.getElementById('filter-tier');
+    const lineSelect = document.getElementById('filter-line');
+    const unlockSelect = document.getElementById('filter-unlock');
+    const resetBtn = document.getElementById('reset-filters');
+    const rows = Array.from(document.querySelectorAll('.airport-row'));
+    const countEl = document.getElementById('visible-count');
+    const emptyEl = document.getElementById('empty-state');
+
+    function applyFilters() {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      const tier = tierSelect?.value || 'all';
+      const line = lineSelect?.value || 'all';
+      const unlock = unlockSelect?.value || 'all';
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const matchQuery = !query || (row.dataset.name || '').includes(query);
+        const matchTier = tier === 'all' || row.dataset.tier === tier;
+        const matchLine =
+          line === 'all' ||
+          (row.dataset.line || '').toLowerCase().includes(line.toLowerCase());
+        const matchUnlock =
+          unlock === 'all' ||
+          (row.dataset.unlocks || '').toLowerCase().includes(unlock.toLowerCase());
+
+        const show = matchQuery && matchTier && matchLine && matchUnlock;
+        row.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+    }
+
+    searchInput?.addEventListener('input', applyFilters);
+    tierSelect?.addEventListener('change', applyFilters);
+    lineSelect?.addEventListener('change', applyFilters);
+    unlockSelect?.addEventListener('change', applyFilters);
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (tierSelect) tierSelect.value = 'all';
+      if (lineSelect) lineSelect.value = 'all';
+      if (unlockSelect) unlockSelect.value = 'all';
+      applyFilters();
+    });
+  })();
+</script>

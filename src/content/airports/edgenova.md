@@ -1,5 +1,6 @@
 ---
 name: "边缘节点 EdgeNova"
+logo: "/logos/edgenova.png"
 tagline: "全 IPLC 国际专线 · 月付 ¥15.00/月 起（120GB） · 年付8折券后 ¥17.60/月"
 summary: "边缘节点 EdgeNova 采用全 IPLC 国际专线架构，参考延迟约 21 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥15.00/月（120GB），全周期覆盖 45GB ~ 320GB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 31

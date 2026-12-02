@@ -1,5 +1,6 @@
 ---
 name: "浪网 WaveNet"
+logo: "/logos/wavenet.png"
 tagline: "全 IPLC 物理专线 / BGP 多线融合调度 · 月付 ¥30.00/月 起（80GB） · 年付折合约 ¥9.92/月"
 summary: "浪网 WaveNet 采用全 IPLC 物理专线 / BGP 多线融合调度架构，参考延迟约 30 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥30.00/月（80GB），全周期覆盖 80GB ~ 2TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 8

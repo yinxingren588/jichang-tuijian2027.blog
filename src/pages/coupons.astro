@@ -33,13 +33,25 @@ const airports = (await getCollection('airports'))
           <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-xs font-bold text-brand-600 dark:text-brand-400">#{a.data.rank2027} · {a.data.tier}</span>
-                  <h2 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                    <a href={`/airports/${slug}`} class="hover:text-brand-600 dark:hover:text-brand-400">
-                      {a.data.name}
-                    </a>
-                  </h2>
+                <div class="flex items-center gap-3 min-w-0">
+                  {a.data.logo && (
+                    <img
+                      src={a.data.logo}
+                      alt={`${a.data.name} Logo`}
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      class="h-10 w-10 shrink-0 rounded-xl object-cover border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    />
+                  )}
+                  <div class="min-w-0">
+                    <span class="text-xs font-bold text-brand-600 dark:text-brand-400">#{a.data.rank2027} · {a.data.tier}</span>
+                    <h2 class="mt-0.5 text-lg font-bold text-slate-900 dark:text-white truncate">
+                      <a href={`/airports/${slug}`} class="hover:text-brand-600 dark:hover:text-brand-400">
+                        {a.data.name}
+                      </a>
+                    </h2>
+                  </div>
                 </div>
                 <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
                   {a.data.startingPrice}

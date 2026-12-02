@@ -1,5 +1,6 @@
 ---
 name: "光速云 LightSpeed"
+logo: "/logos/lightspeed.png"
 tagline: "全 IEPL / IPLC 专线 · 月付 ¥25.00/月 起（69GB） · 年付年付折合约 ¥8.25 / 月"
 summary: "光速云 LightSpeed 采用全 IEPL / IPLC 专线架构，参考延迟约 39 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥25.00/月（69GB），全周期覆盖 69GB ~ 900GB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 21

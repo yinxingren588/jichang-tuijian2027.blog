@@ -16,6 +16,7 @@ const airports = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/airports' }),
   schema: z.object({
     name: z.string(),
+    logo: z.string().optional(),
     tagline: z.string(),
     summary: z.string(),
     rank2027: z.number().int().min(1),

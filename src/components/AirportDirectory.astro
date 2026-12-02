@@ -107,14 +107,26 @@ const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
               >
                 <td class="px-4 py-4">
                   <div class="flex items-center gap-2.5">
-                    <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-600 text-[11px] font-bold text-white">
-                      {airport.data.rank2027}
-                    </span>
+                    {airport.data.logo ? (
+                      <img
+                        src={airport.data.logo}
+                        alt={`${airport.data.name} Logo`}
+                        width="32"
+                        height="32"
+                        loading="lazy"
+                        class="h-8 w-8 shrink-0 rounded-lg object-cover border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      />
+                    ) : (
+                      <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-600 text-[11px] font-bold text-white">
+                        {airport.data.rank2027}
+                      </span>
+                    )}
                     <div>
                       <a
                         href={`/airports/${slug}`}
                         class="font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400"
                       >
+                        <span class="text-brand-600 dark:text-brand-400 mr-1">#{airport.data.rank2027}</span>
                         {airport.data.name}
                       </a>
                       <div class="text-xs text-slate-500 dark:text-slate-400">

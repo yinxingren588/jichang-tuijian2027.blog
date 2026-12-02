@@ -1,5 +1,6 @@
 ---
 name: "闪跃 FlashLeap"
+logo: "/logos/flashleap.png"
 tagline: "全 IPLC 专线网络 · 月付 ¥24.00/月 起（60GB） · 年付折合约 ¥8.00/月"
 summary: "闪跃 FlashLeap 采用全 IPLC 专线网络架构，参考延迟约 33 ms，峰值带宽可达 730 Mbps。入门月付 ¥24.00/月（60GB），全周期覆盖 60GB ~ 1TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 12

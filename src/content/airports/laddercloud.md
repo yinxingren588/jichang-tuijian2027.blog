@@ -1,5 +1,6 @@
 ---
 name: "梯子云 LadderCloud"
+logo: "/logos/laddercloud.png"
 tagline: "BGP 三网智能优化 + 核心骨干 IEPL 专线 · 月付 ¥25.00/月 起（60GB） · 年付折合 ¥7.42/月"
 summary: "梯子云 LadderCloud 采用BGP 三网智能优化 + 核心骨干 IEPL 专线架构，参考延迟约 40 ms，峰值带宽可达 680 Mbps。入门月付 ¥25.00/月（60GB），全周期覆盖 60GB ~ 1.6TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 9

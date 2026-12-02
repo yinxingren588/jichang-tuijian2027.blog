@@ -1,5 +1,6 @@
 ---
 name: "闪电鼠"
+logo: "/logos/shandianshu.svg"
 tagline: "全 IPLC/IEPL 国际专线 / 原生双 ISP 出口 · 月付 ¥19.88/月 起（60GB） · 年付折合约 ¥8.00 /月"
 summary: "闪电鼠 采用全 IPLC/IEPL 国际专线 / 原生双 ISP 出口架构，参考延迟约 48 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥19.88/月（60GB），全周期覆盖 60GB ~ 500GB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 15

@@ -1,5 +1,6 @@
 ---
 name: "Firefly机场"
+logo: "/logos/firefly.png"
 tagline: "端到端纯 IPLC 物理专线 · 月付 ¥25.00/月 起（60GB） · 年付折合约 ¥8.00/月"
 summary: "Firefly机场 采用端到端纯 IPLC 物理专线架构，参考延迟约 42 ms，峰值带宽可达 640 Mbps。入门月付 ¥25.00/月（60GB），全周期覆盖 60GB ~ 1TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 10

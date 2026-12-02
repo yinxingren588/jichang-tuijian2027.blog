@@ -1,5 +1,6 @@
 ---
 name: "速界 SuJie"
+logo: "/logos/sujie.png"
 tagline: "全 IPLC 物理专线网络 / 峰值最高 2.5Gbps · 月付 ¥15.00/月 起（50GB） · 年付折合约 ¥7.50 /月"
 summary: "速界 SuJie 采用全 IPLC 物理专线网络 / 峰值最高 2.5Gbps架构，参考延迟约 47 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥15.00/月（50GB），全周期覆盖 50GB ~ 1TB /月，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 33

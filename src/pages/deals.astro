@@ -45,24 +45,36 @@ const tiers = ['旗舰专线', '高性价比', 'AI与流媒体特化', '轻量�
                 const slug = a.id.replace(/\.(md|mdx)$/, '');
                 return (
                   <div class="glass-card rounded-xl p-4 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400">#{a.data.rank2027}</span>
-                        <a
-                          href={`/airports/${slug}`}
-                          class="font-bold text-sm text-slate-900 dark:text-white truncate hover:text-brand-600 dark:hover:text-brand-400"
-                        >
-                          {a.data.name}
-                        </a>
-                      </div>
-                      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 truncate">
-                        {a.data.lineType} · {a.data.startingPrice} ({a.data.minTraffic})
-                      </p>
-                      {a.data.couponCode && (
-                        <span class="mt-1.5 inline-block rounded border border-dashed border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] font-mono font-bold text-amber-700 dark:text-amber-300">
-                          优惠码: {a.data.couponCode}
-                        </span>
+                    <div class="flex items-center gap-3 min-w-0">
+                      {a.data.logo && (
+                        <img
+                          src={a.data.logo}
+                          alt={`${a.data.name} Logo`}
+                          width="36"
+                          height="36"
+                          loading="lazy"
+                          class="h-9 w-9 shrink-0 rounded-lg object-cover border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                        />
                       )}
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs font-bold text-brand-600 dark:text-brand-400">#{a.data.rank2027}</span>
+                          <a
+                            href={`/airports/${slug}`}
+                            class="font-bold text-sm text-slate-900 dark:text-white truncate hover:text-brand-600 dark:hover:text-brand-400"
+                          >
+                            {a.data.name}
+                          </a>
+                        </div>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 truncate">
+                          {a.data.lineType} · {a.data.startingPrice} ({a.data.minTraffic})
+                        </p>
+                        {a.data.couponCode && (
+                          <span class="mt-1.5 inline-block rounded border border-dashed border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] font-mono font-bold text-amber-700 dark:text-amber-300">
+                            优惠码: {a.data.couponCode}
+                          </span>
+                        )}
+                      </div>
                     </div>
                     {a.data.officialUrl && (
                       <a

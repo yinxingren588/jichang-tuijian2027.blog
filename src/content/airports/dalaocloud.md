@@ -1,5 +1,6 @@
 ---
 name: "大佬云"
+logo: "/logos/dalaocloud.svg"
 tagline: "全 IPLC/IEPL 国际专线 / BGP 智能调度 · 月付 ¥19.99/月 起（60GB） · 年付折合约 ¥8.00 /月"
 summary: "大佬云 采用全 IPLC/IEPL 国际专线 / BGP 智能调度架构，参考延迟约 25 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥19.99/月（60GB），全周期覆盖 60GB ~ 600GB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 5

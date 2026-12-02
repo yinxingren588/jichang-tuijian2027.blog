@@ -1,5 +1,6 @@
 ---
 name: "星岛梦 StarDream"
+logo: "/logos/xingdaomeng.png"
 tagline: "全 IEPL / IPLC 专线 · 月付 ¥25.00/月 起（60GB） · 年付折合约 ¥8.00/月"
 summary: "星岛梦 StarDream 采用全 IEPL / IPLC 专线架构，参考延迟约 26 ms，峰值带宽可达 2.5 Gbps 峰值。入门月付 ¥25.00/月（60GB），全周期覆盖 60GB ~ 1TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 20

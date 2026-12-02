@@ -1,5 +1,6 @@
 ---
 name: "微风网络 Breezenet"
+logo: "/logos/breezenet.png"
 tagline: "全 IPLC 物理专线 · 月付 ¥25/月 起（100GB） · 年付9折券后实付 ¥123.30 /年（约 ¥10.28/月）"
 summary: "微风网络 Breezenet 采用全 IPLC 物理专线架构，参考延迟约 28 ms，峰值带宽可达 860 Mbps。入门月付 ¥25/月（100GB），全周期覆盖 100GB ~ 1.2TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 3

@@ -1,5 +1,6 @@
 ---
 name: "飞V"
+logo: "/logos/flyv.png"
 tagline: "BGP 优质高速入口 / IEPL / IPLC 专线 · 月付 ¥25.00/月 起（65GB） · 年付折合 ¥8.25/月"
 summary: "飞V 采用BGP 优质高速入口 / IEPL / IPLC 专线架构，参考延迟约 38 ms，峰值带宽可达 720 Mbps。入门月付 ¥25.00/月（65GB），全周期覆盖 65GB ~ 1.8TB /月 + 永久买断包，支持不限在线设备数及主流流媒体、AI 服务解锁。"
 rank2027: 6

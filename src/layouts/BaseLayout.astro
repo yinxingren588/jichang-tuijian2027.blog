@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import SEOHead from '@/components/SEOHead.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import { ArrowUp } from 'lucide-astro';
 
 interface Props {
   title?: string;
@@ -36,28 +37,89 @@ const props = Astro.props;
       <slot />
     </main>
     <Footer />
+
+    <!-- Global Toast Notification -->
+    <div
+      id="global-toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-20 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 text-xs font-semibold shadow-xl"
+    ></div>
+
     <button
       id="back-to-top"
       type="button"
       aria-label="返回顶部"
       class="fixed bottom-6 right-6 z-40 hidden h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 hover:bg-brand-500 transition-all"
     >
-      ↑
+      <ArrowUp class="h-4 w-4" />
     </button>
+
     <script is:inline>
       (function () {
         const btn = document.getElementById('back-to-top');
-        window.addEventListener('scroll', () => {
-          if (!btn) return;
-          const show = window.scrollY > 400;
-          btn.classList.toggle('hidden', !show);
-          btn.classList.toggle('flex', show);
-        });
+        const toastEl = document.getElementById('global-toast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.remove('opacity-0', 'translate-y-2');
+          toastEl.classList.add('opacity-100', 'translate-y-0');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('opacity-100', 'translate-y-0');
+            toastEl.classList.add('opacity-0', 'translate-y-2');
+          }, 1800);
+        }
+
+        window.__showToast = showToast;
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!btn) return;
+            const show = window.scrollY > 400;
+            btn.classList.toggle('hidden', !show);
+            btn.classList.toggle('flex', show);
+          },
+          { passive: true }
+        );
+
         btn?.addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
+        // Global '/' shortcut to jump to site search when not typing in a field
+        document.addEventListener('keydown', (e) => {
+          if (
+            e.key === '/' &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.altKey &&
+            !(
+              document.activeElement &&
+              ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+            )
+          ) {
+            e.preventDefault();
+            const searchInput =
+              document.getElementById('site-search-input') ||
+              document.getElementById('filter-search') ||
+              document.getElementById('blog-search-input');
+            if (searchInput) {
+              searchInput.focus();
+            } else {
+              window.location.href = '/search';
+            }
+          }
+        });
+
+        // Unified coupon copy handler (prevents duplicate listener text corruption)
         document.querySelectorAll('.copy-coupon-btn').forEach((copyBtn) => {
+          if (copyBtn.dataset.boundCopy === '1') return;
+          copyBtn.dataset.boundCopy = '1';
+
           copyBtn.addEventListener('click', async () => {
             const code = copyBtn.getAttribute('data-copy');
             if (!code) return;
@@ -65,13 +127,19 @@ const props = Astro.props;
               await navigator.clipboard.writeText(code);
               const span = copyBtn.querySelector('span');
               if (span) {
-                const prev = span.textContent;
+                if (!copyBtn.dataset.originalLabel) {
+                  copyBtn.dataset.originalLabel = span.textContent || code;
+                }
                 span.textContent = '已复制!';
-                setTimeout(() => {
-                  span.textContent = prev;
+                if (copyBtn._copyTimer) clearTimeout(copyBtn._copyTimer);
+                copyBtn._copyTimer = setTimeout(() => {
+                  span.textContent = copyBtn.dataset.originalLabel || code;
                 }, 1500);
               }
-            } catch {}
+              showToast(`已复制优惠码：${code}`);
+            } catch {
+              showToast('复制失败，请手动选中复制');
+            }
           });
         });
       })();

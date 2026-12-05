@@ -1,117 +1,106 @@
 ---
 import { SITE_CONFIG } from '@/config/site';
+import { Radar } from 'lucide-astro';
+
+const rankLinks = [
+  { label: '2027 机场总榜', href: '/airports' },
+  { label: '横向对比与每G比价', href: '/compare' },
+  { label: '¥15 以内便宜机场', href: '/cheap-airports' },
+  { label: 'AI 与流媒体解锁专选', href: '/streaming-ai' },
+  { label: '轻量备用机场专题', href: '/traffic' },
+  { label: '专属优惠码汇总', href: '/coupons' },
+  { label: '官方入口一览', href: '/deals' },
+];
+
+const toolLinks = [
+  { label: '30 秒智能选机场', href: '/quiz' },
+  { label: '稳定性监测看板', href: '/status' },
+  { label: '全平台客户端下载', href: '/download' },
+  { label: '本地安全实用工具', href: '/tools' },
+  { label: '新手教程路径', href: '/tutorials' },
+  { label: '常用术语词典', href: '/glossary' },
+  { label: '免费节点安全警示', href: '/free-node' },
+];
+
+const siteLinks = [
+  { label: '全站搜索', href: '/search' },
+  { label: '协议与解锁标签', href: '/tags' },
+  { label: '评测方法与标准', href: '/methodology' },
+  { label: '榜单更新日志', href: '/changelog' },
+  { label: '全站页面地图', href: '/sitemap' },
+  { label: '关于本站', href: '/about' },
+  { label: 'RSS 订阅', href: '/rss.xml' },
+];
 ---
 
 <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12">
-    <div class="grid gap-8 md:grid-cols-3">
-      <div>
-        <h3 class="text-sm font-bold tracking-wide text-slate-900 dark:text-white">
-          {SITE_CONFIG.title}
-        </h3>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Column -->
+      <div class="space-y-3">
+        <a href="/" class="inline-flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+            <Radar class="h-4 w-4" />
+          </span>
+          <span class="text-sm">{SITE_CONFIG.title}</span>
+        </a>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
           {SITE_CONFIG.description}
         </p>
+        <div class="pt-1 flex flex-wrap gap-1.5">
+          {SITE_CONFIG.categories.map((cat) => (
+            <a
+              href={`/blog/category/${encodeURIComponent(cat)}`}
+              class="rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-950/60 dark:hover:text-brand-300 transition-colors"
+            >
+              {cat}
+            </a>
+          ))}
+        </div>
       </div>
 
+      <!-- Column 2: Rankings & Deals -->
       <div>
-        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">快速导航</h4>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+          榜单与专题
+        </h4>
         <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-          {SITE_CONFIG.nav.map((item) => (
+          {rankLinks.map((item) => (
             <li>
               <a href={item.href} class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                 {item.label}
               </a>
             </li>
           ))}
-          <li>
-            <a href="/cheap-airports" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              ¥15 以内便宜机场
-            </a>
-          </li>
-          <li>
-            <a href="/traffic" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              轻量备用机场专题
-            </a>
-          </li>
-          <li>
-            <a href="/status" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              稳定性监测看板
-            </a>
-          </li>
-          <li>
-            <a href="/quiz" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              30 秒智能选机场
-            </a>
-          </li>
-          <li>
-            <a href="/free-node" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              免费节点安全警示
-            </a>
-          </li>
-          <li>
-            <a href="/streaming-ai" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              AI 与流媒体解锁专选
-            </a>
-          </li>
-          <li>
-            <a href="/glossary" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              常用术语词典
-            </a>
-          </li>
-          <li>
-            <a href="/search" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              全站搜索
-            </a>
-          </li>
-          <li>
-            <a href="/changelog" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              榜单更新日志
-            </a>
-          </li>
-          <li>
-            <a href="/sitemap" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              全站页面地图
-            </a>
-          </li>
-          <li>
-            <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              关于本站
-            </a>
-          </li>
-          <li>
-            <a href="/deals" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              官方入口一览
-            </a>
-          </li>
-          <li>
-            <a href="/coupons" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              专属优惠码汇总
-            </a>
-          </li>
-          <li>
-            <a href="/tags" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              协议与解锁标签导航
-            </a>
-          </li>
-          <li>
-            <a href="/rss.xml" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              RSS 订阅
-            </a>
-          </li>
         </ul>
       </div>
 
+      <!-- Column 3: Tutorials & Tools -->
       <div>
-        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">内容专栏</h4>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+          教程与工具
+        </h4>
         <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-          {SITE_CONFIG.categories.map((cat) => (
+          {toolLinks.map((item) => (
             <li>
-              <a
-                href={`/blog/category/${encodeURIComponent(cat)}`}
-                class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
-              >
-                {cat}
+              <a href={item.href} class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 4: Site & Docs -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+          站点导航
+        </h4>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          {siteLinks.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                {item.label}
               </a>
             </li>
           ))}

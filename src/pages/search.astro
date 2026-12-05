@@ -3,11 +3,16 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Search, ArrowUpRight } from 'lucide-astro';
 
-const airports = await getCollection('airports');
-const posts = await getCollection('posts', ({ data }) => !data.draft);
+const airports = (await getCollection('airports')).sort(
+  (a, b) => a.data.rank2027 - b.data.rank2027
+);
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 
 const searchIndex = [
   ...airports.map((a) => ({
+    kind: 'airport',
     type: '机场评测',
     title: a.data.name,
     subtitle: `${a.data.tier} · ${a.data.lineType} · ${a.data.startingPrice}`,
@@ -15,6 +20,7 @@ const searchIndex = [
       a.data.name,
       a.data.tier,
       a.data.lineType,
+      a.data.tagline,
       ...a.data.protocols,
       ...a.data.unlocks,
     ]
@@ -23,6 +29,7 @@ const searchIndex = [
     href: `/airports/${a.id.replace(/\.(md|mdx)$/, '')}`,
   })),
   ...posts.map((p) => ({
+    kind: 'post',
     type: p.data.category,
     title: p.data.title,
     subtitle: p.data.description,
@@ -36,7 +43,7 @@ const searchIndex = [
 
 <BaseLayout
   title="全站搜索"
-  description="搜索 34 家 2027 推荐机场、客户端配置教程、协议科普与避坑指南。"
+  description={`搜索 ${airports.length} 家 2027 推荐机场、${posts.length} 篇客户端配置教程、IP 纯净度鉴别、协议科普与避坑指南。`}
 >
   <div class="mx-auto max-w-4xl px-4 sm:px-6 py-12 sm:py-16 space-y-8">
     <header>
@@ -48,7 +55,7 @@ const searchIndex = [
         搜索机场、协议与教程
       </h1>
       <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-        支持检索全站 34 家机场评测与 15 篇技术指南（例如输入：隐形人、Hysteria2、小火箭、ChatGPT、DNS）。
+        支持检索全站 <strong>{airports.length}</strong> 家机场评测与 <strong>{posts.length}</strong> 篇深度技术指南（例如输入：隐形人、双ISP、链式代理、Hysteria2、ChatGPT）。
       </p>
     </header>
 
@@ -58,18 +65,46 @@ const searchIndex = [
         id="site-search-input"
         type="search"
         autofocus
-        placeholder="输入关键词即时搜索..."
+        placeholder="输入关键词即时搜索（支持多词空格组合）..."
         class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-12 pr-4 py-3.5 text-sm sm:text-base text-slate-900 dark:text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
       />
     </div>
 
-    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-      <span>匹配结果：<strong id="search-count" class="text-slate-900 dark:text-white">{searchIndex.length}</strong> 条</span>
-      <div class="flex gap-2">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-kind="all"
+          class="kind-tab rounded-full px-3 py-1 font-semibold bg-brand-600 text-white transition-colors"
+        >
+          全部 ({searchIndex.length})
+        </button>
+        <button
+          type="button"
+          data-kind="airport"
+          class="kind-tab rounded-full px-3 py-1 font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-colors"
+        >
+          机场评测 ({airports.length})
+        </button>
+        <button
+          type="button"
+          data-kind="post"
+          class="kind-tab rounded-full px-3 py-1 font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-colors"
+        >
+          深度文章 ({posts.length})
+        </button>
+        <span class="ml-1">
+          匹配：<strong id="search-count" class="text-slate-900 dark:text-white">{searchIndex.length}</strong> 条
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span>热搜：</span>
         <button type="button" class="quick-kw hover:text-brand-600 dark:hover:text-brand-400" data-kw="IEPL">IEPL</button>
+        <button type="button" class="quick-kw hover:text-brand-600 dark:hover:text-brand-400" data-kw="双ISP">双ISP</button>
+        <button type="button" class="quick-kw hover:text-brand-600 dark:hover:text-brand-400" data-kw="链式代理">链式代理</button>
         <button type="button" class="quick-kw hover:text-brand-600 dark:hover:text-brand-400" data-kw="ChatGPT">ChatGPT</button>
         <button type="button" class="quick-kw hover:text-brand-600 dark:hover:text-brand-400" data-kw="Clash">Clash</button>
-        <button type="button" class="quick-kw hover:text-brand-600 dark:hover:text-brand-400" data-kw="Hysteria2">Hysteria2</button>
       </div>
     </div>
 
@@ -100,38 +135,74 @@ const searchIndex = [
     const input = document.getElementById('site-search-input');
     const resultsEl = document.getElementById('search-results');
     const countEl = document.getElementById('search-count');
+    const kindTabs = Array.from(document.querySelectorAll('.kind-tab'));
+    let activeKind = 'all';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateTabStyles() {
+      kindTabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-kind') === activeKind;
+        tab.className = isActive
+          ? 'kind-tab rounded-full px-3 py-1 font-semibold bg-brand-600 text-white transition-colors'
+          : 'kind-tab rounded-full px-3 py-1 font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-colors';
+      });
+    }
 
     function render(q) {
-      const kw = q.trim().toLowerCase();
-      const matched = kw
-        ? searchIndex.filter((item) => item.keywords.includes(kw))
-        : searchIndex.slice(0, 12);
+      const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const pool =
+        activeKind === 'all'
+          ? searchIndex
+          : searchIndex.filter((item) => item.kind === activeKind);
 
-      if (countEl) countEl.textContent = String(kw ? matched.length : searchIndex.length);
+      const matched =
+        terms.length > 0
+          ? pool.filter((item) => terms.every((t) => item.keywords.includes(t)))
+          : pool;
+
+      if (countEl) countEl.textContent = String(matched.length);
       if (!resultsEl) return;
 
       if (matched.length === 0) {
         resultsEl.innerHTML =
-          '<div class="glass-card rounded-xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">未找到匹配内容，请尝试其他关键词。</div>';
+          '<div class="glass-card rounded-xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">未找到匹配内容，请尝试更换或减少关键词。</div>';
         return;
       }
 
-      resultsEl.innerHTML = matched
-        .slice(0, 30)
+      const displayList = terms.length > 0 ? matched.slice(0, 40) : matched.slice(0, 15);
+      resultsEl.innerHTML = displayList
         .map(
           (item) => `
-        <a href="${item.href}" class="glass-card rounded-xl p-4 flex items-center justify-between gap-4 hover:border-brand-500 transition-colors block">
+        <a href="${escapeHtml(item.href)}" class="glass-card rounded-xl p-4 flex items-center justify-between gap-4 hover:border-brand-500 transition-colors block">
           <div class="min-w-0">
-            <span class="inline-block rounded bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:text-brand-300">${item.type}</span>
-            <h2 class="mt-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${item.title}</h2>
-            <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400 truncate">${item.subtitle}</p>
+            <span class="inline-block rounded bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:text-brand-300">${escapeHtml(item.type)}</span>
+            <h2 class="mt-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</h2>
+            <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400 truncate">${escapeHtml(item.subtitle)}</p>
           </div>
+          <span class="text-xs text-slate-400 shrink-0">↗</span>
         </a>`
         )
         .join('');
     }
 
     input?.addEventListener('input', () => render(input.value));
+
+    kindTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeKind = tab.getAttribute('data-kind') || 'all';
+        updateTabStyles();
+        render(input?.value || '');
+      });
+    });
+
     document.querySelectorAll('.quick-kw').forEach((btn) => {
       btn.addEventListener('click', () => {
         const kw = btn.getAttribute('data-kw') || '';
@@ -141,5 +212,13 @@ const searchIndex = [
         }
       });
     });
+
+    // Support URL query ?q=keyword
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q');
+    if (initialQ && input) {
+      input.value = initialQ;
+      render(initialQ);
+    }
   })();
 </script>

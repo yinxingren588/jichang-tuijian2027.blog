@@ -11,11 +11,12 @@ export const SITE_CONFIG = {
   },
   nav: [
     { label: '首页', href: '/' },
-    { label: '2027 机场总榜', href: '/airports' },
+    { label: '机场总榜', href: '/airports' },
     { label: '横向对比', href: '/compare' },
+    { label: '深度文章', href: '/blog' },
     { label: '新手教程', href: '/tutorials' },
-    { label: '客户端下载', href: '/download' },
-    { label: '实用工具', href: '/tools' },
+    { label: '客户端', href: '/download' },
+    { label: '工具箱', href: '/tools' },
   ],
   categories: [
     '年度榜单',

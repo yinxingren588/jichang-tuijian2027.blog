@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { ArrowUpRight, Filter, RotateCcw, Search } from 'lucide-astro';
+import { ArrowUpRight, Filter, RotateCcw, Search, ArrowUpDown } from 'lucide-astro';
 
 interface Props {
   airports: CollectionEntry<'airports'>[];
@@ -9,12 +9,13 @@ interface Props {
 const { airports } = Astro.props;
 const sorted = [...airports].sort((a, b) => a.data.rank2027 - b.data.rank2027);
 const lineCategories = ['IEPL', 'IPLC', 'BGP', '双ISP'];
+const protocolCategories = ['Trojan', 'Shadowsocks', 'Hysteria2', 'VLESS'];
 const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
 ---
 
 <div class="space-y-6" id="airport-directory">
-  <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-    <div class="flex flex-wrap items-center gap-3">
+  <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center gap-2.5">
       <div class="relative">
         <Search class="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
@@ -54,29 +55,64 @@ const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
       </select>
 
       <select
+        id="filter-protocol"
+        aria-label="按协议筛选"
+        class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200"
+      >
+        <option value="all">全部协议</option>
+        {protocolCategories.map((proto) => (
+          <option value={proto}>{proto}</option>
+        ))}
+      </select>
+
+      <select
         id="filter-unlock"
         aria-label="按解锁需求筛选"
         class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200"
       >
         <option value="all">全部解锁</option>
         <option value="ChatGPT">支持 ChatGPT / AI</option>
+        <option value="Claude">支持 Claude</option>
         <option value="Netflix">支持 Netflix</option>
         <option value="TikTok">支持 TikTok</option>
       </select>
+
+      <label class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+        <input id="filter-buyout" type="checkbox" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+        <span>含永久买断</span>
+      </label>
     </div>
 
-    <div class="flex items-center justify-between lg:justify-end gap-3">
-      <span class="text-xs text-slate-500 dark:text-slate-400">
-        共 <strong id="visible-count" class="text-slate-900 dark:text-white">{sorted.length}</strong> 家上榜机场
-      </span>
-      <button
-        id="reset-filters"
-        type="button"
-        class="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-      >
-        <RotateCcw class="h-3.5 w-3.5" />
-        重置
-      </button>
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+          <ArrowUpDown class="h-3.5 w-3.5" />
+          排序：
+        </span>
+        <select
+          id="directory-sort"
+          aria-label="排序方式"
+          class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200"
+        >
+          <option value="rank">2027 综合排名</option>
+          <option value="rating">综合评分（高 → 低）</option>
+          <option value="price">月付起价（低 → 高）</option>
+        </select>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-slate-500 dark:text-slate-400">
+          共 <strong id="visible-count" class="text-slate-900 dark:text-white">{sorted.length}</strong> 家上榜机场
+        </span>
+        <button
+          id="reset-filters"
+          type="button"
+          class="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          <RotateCcw class="h-3.5 w-3.5" />
+          重置
+        </button>
+      </div>
     </div>
   </div>
 
@@ -97,13 +133,19 @@ const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
         <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800/80" id="airport-table-body">
           {sorted.map((airport) => {
             const slug = airport.id.replace(/\.(md|mdx)$/, '');
+            const priceNum = parseFloat(airport.data.startingPrice.replace(/[^\d.]/g, '')) || 999;
             return (
               <tr
                 class="airport-row hover:bg-slate-50/90 dark:hover:bg-slate-900/50 transition-colors"
                 data-name={airport.data.name.toLowerCase()}
                 data-tier={airport.data.tier}
                 data-line={airport.data.lineType}
+                data-protocols={airport.data.protocols.join(',')}
                 data-unlocks={airport.data.unlocks.join(',')}
+                data-buyout={airport.data.hasBuyout ? '1' : '0'}
+                data-rank={airport.data.rank2027}
+                data-rating={airport.data.rating}
+                data-price={priceNum}
               >
                 <td class="px-4 py-4">
                   <div class="flex items-center gap-2.5">
@@ -196,31 +238,56 @@ const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
     const searchInput = document.getElementById('filter-search');
     const tierSelect = document.getElementById('filter-tier');
     const lineSelect = document.getElementById('filter-line');
+    const protoSelect = document.getElementById('filter-protocol');
     const unlockSelect = document.getElementById('filter-unlock');
+    const buyoutCheckbox = document.getElementById('filter-buyout');
+    const sortSelect = document.getElementById('directory-sort');
     const resetBtn = document.getElementById('reset-filters');
+    const tbody = document.getElementById('airport-table-body');
     const rows = Array.from(document.querySelectorAll('.airport-row'));
     const countEl = document.getElementById('visible-count');
     const emptyEl = document.getElementById('empty-state');
 
-    function applyFilters() {
+    function applyFiltersAndSort() {
       const query = (searchInput?.value || '').trim().toLowerCase();
       const tier = tierSelect?.value || 'all';
       const line = lineSelect?.value || 'all';
+      const proto = protoSelect?.value || 'all';
       const unlock = unlockSelect?.value || 'all';
-      let visible = 0;
+      const onlyBuyout = Boolean(buyoutCheckbox?.checked);
+      const sortBy = sortSelect?.value || 'rank';
 
-      rows.forEach((row) => {
+      // Sort DOM rows first
+      const sortedRows = [...rows].sort((a, b) => {
+        if (sortBy === 'rating') {
+          const diff = Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
+          return diff !== 0 ? diff : Number(a.dataset.rank || 999) - Number(b.dataset.rank || 999);
+        }
+        if (sortBy === 'price') {
+          const diff = Number(a.dataset.price || 999) - Number(b.dataset.price || 999);
+          return diff !== 0 ? diff : Number(a.dataset.rank || 999) - Number(b.dataset.rank || 999);
+        }
+        return Number(a.dataset.rank || 999) - Number(b.dataset.rank || 999);
+      });
+
+      let visible = 0;
+      sortedRows.forEach((row) => {
         const matchQuery = !query || (row.dataset.name || '').includes(query);
         const matchTier = tier === 'all' || row.dataset.tier === tier;
         const matchLine =
           line === 'all' ||
           (row.dataset.line || '').toLowerCase().includes(line.toLowerCase());
+        const matchProto =
+          proto === 'all' ||
+          (row.dataset.protocols || '').toLowerCase().includes(proto.toLowerCase());
         const matchUnlock =
           unlock === 'all' ||
           (row.dataset.unlocks || '').toLowerCase().includes(unlock.toLowerCase());
+        const matchBuyout = !onlyBuyout || row.dataset.buyout === '1';
 
-        const show = matchQuery && matchTier && matchLine && matchUnlock;
+        const show = matchQuery && matchTier && matchLine && matchProto && matchUnlock && matchBuyout;
         row.classList.toggle('hidden', !show);
+        tbody?.appendChild(row);
         if (show) visible++;
       });
 
@@ -228,16 +295,23 @@ const tiers = Array.from(new Set(sorted.map((a) => a.data.tier)));
       if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
     }
 
-    searchInput?.addEventListener('input', applyFilters);
-    tierSelect?.addEventListener('change', applyFilters);
-    lineSelect?.addEventListener('change', applyFilters);
-    unlockSelect?.addEventListener('change', applyFilters);
+    searchInput?.addEventListener('input', applyFiltersAndSort);
+    tierSelect?.addEventListener('change', applyFiltersAndSort);
+    lineSelect?.addEventListener('change', applyFiltersAndSort);
+    protoSelect?.addEventListener('change', applyFiltersAndSort);
+    unlockSelect?.addEventListener('change', applyFiltersAndSort);
+    buyoutCheckbox?.addEventListener('change', applyFiltersAndSort);
+    sortSelect?.addEventListener('change', applyFiltersAndSort);
+
     resetBtn?.addEventListener('click', () => {
       if (searchInput) searchInput.value = '';
       if (tierSelect) tierSelect.value = 'all';
       if (lineSelect) lineSelect.value = 'all';
+      if (protoSelect) protoSelect.value = 'all';
       if (unlockSelect) unlockSelect.value = 'all';
-      applyFilters();
+      if (buyoutCheckbox) buyoutCheckbox.checked = false;
+      if (sortSelect) sortSelect.value = 'rank';
+      applyFiltersAndSort();
     });
   })();
 </script>

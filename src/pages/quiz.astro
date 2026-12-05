@@ -26,7 +26,7 @@ const quizData = airports.map((a) => ({
 
 <BaseLayout
   title="2027 选机场智能向导（30 秒精准匹配）"
-  description="不知道 34 家机场怎么选？回答 3 个简单问题，根据用途、预算与协议偏好为您推荐最适合的 2027 机场。"
+  description={`不知道 ${airports.length} 家机场怎么选？回答 3 个简单问题，根据用途、预算与协议偏好为您推荐最适合的 2027 机场。`}
 >
   <div class="mx-auto max-w-4xl px-4 sm:px-6 py-12 sm:py-16 space-y-10">
     <header class="text-center max-w-2xl mx-auto">
@@ -38,7 +38,7 @@ const quizData = airports.map((a) => ({
         30 秒找到最适合你的 2027 机场
       </h1>
       <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        选择您的核心需求、预算区间与网络环境，系统将从全站 34 家机场中实时匹配 Top 3 方案。
+        选择您的核心需求、预算区间与网络环境，系统将从全站 {airports.length} 家机场中实时匹配 Top 3 方案。
       </p>
     </header>
 

@@ -12,7 +12,7 @@ const tiers = ['旗舰专线', '高性价比', 'AI与流媒体特化', '轻量�
 
 <BaseLayout
   title="2027 机场官方直达入口与套餐总览"
-  description="按定位分层整理 34 家 2027 推荐机场的官方注册直达入口、月付起价与流量配额。"
+  description={`按定位分层整理 ${airports.length} 家 2027 推荐机场的官方注册直达入口、月付起价与流量配额。`}
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-12">
     <header class="max-w-3xl">
@@ -24,7 +24,7 @@ const tiers = ['旗舰专线', '高性价比', 'AI与流媒体特化', '轻量�
         2027 机场官方入口与套餐一览
       </h1>
       <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
-        按四大使用定位分类整理全站 34 家机场，点击即可直达官方注册页或查看完整评测。
+        按四大使用定位分类整理全站 {airports.length} 家机场，点击即可直达官方注册页或查看完整评测。
       </p>
     </header>
 

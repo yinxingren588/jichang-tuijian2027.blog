@@ -36,7 +36,7 @@ const compareData = airports.map((a) => {
 
 <BaseLayout
   title="2027 机场横向对比与每G成本比价"
-  description="支持 34 家 2027 推荐机场任意两两 PK 对比，以及按每 GB 流量单价、入门月付价格、综合评分一键排序。"
+  description={`支持 ${airports.length} 家 2027 推荐机场任意两两 PK 对比，以及按每 GB 流量单价、入门月付价格、综合评分一键排序。`}
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-12">
     <header class="max-w-3xl">
@@ -106,14 +106,14 @@ const compareData = airports.map((a) => {
     <!-- Per-GB Cost Table -->
     <section class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">34 家机场每 G 流量成本一表比价</h2>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">{airports.length} 家机场每 G 流量成本一表比价</h2>
         <div class="flex items-center gap-2 text-xs">
           <span class="text-slate-500 dark:text-slate-400">排序方式：</span>
           <select
             id="sort-mode"
             class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-medium text-slate-700 dark:text-slate-200"
           >
-            <option value="rank">综合排名 (#1 → #34)</option>
+            <option value="rank">综合排名 (#1 → #{airports.length})</option>
             <option value="perGb">每 GB 成本（从低到高）</option>
             <option value="price">月付起价（从低到高）</option>
             <option value="rating">综合评分（从高到低）</option>

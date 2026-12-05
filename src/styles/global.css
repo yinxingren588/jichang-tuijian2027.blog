@@ -20,6 +20,39 @@
 
 @layer utilities {
   .glass-card {
-    @apply bg-white/80 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80;
+    @apply bg-white/85 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80;
   }
+}
+
+/* Enhanced article prose tables, code blocks, and TOC states */
+.prose table {
+  @apply w-full border-collapse text-xs sm:text-sm;
+}
+
+.prose thead th {
+  @apply bg-slate-100/80 dark:bg-slate-800/80 px-3 py-2.5 text-left font-semibold text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700;
+}
+
+.prose tbody td {
+  @apply px-3 py-2.5 border border-slate-200/80 dark:border-slate-800 align-top;
+}
+
+.prose tbody tr:nth-child(even) {
+  @apply bg-slate-50/70 dark:bg-slate-900/40;
+}
+
+.prose pre {
+  @apply relative rounded-xl border border-slate-700/60 shadow-sm;
+}
+
+.code-copy-btn {
+  @apply absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-md border border-slate-600/70 bg-slate-800/90 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-brand-600 hover:border-brand-500 hover:text-white transition-colors cursor-pointer;
+}
+
+.toc-link {
+  @apply block border-l-2 border-transparent pl-2.5 py-0.5 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors leading-snug;
+}
+
+.toc-link.active {
+  @apply border-brand-600 dark:border-brand-400 text-brand-700 dark:text-brand-300 font-semibold;
 }

@@ -19,7 +19,7 @@ const latestDate = airports[0]?.data.testDate ?? new Date();
 
 <BaseLayout
   title="2027 机场稳定性与收录状态看板"
-  description="汇总 34 家 2027 推荐机场的线路架构、综合评分、晚高峰稳定性指标与官方入口状态。"
+  description={`汇总 ${airports.length} 家 2027 推荐机场的线路架构、综合评分、晚高峰稳定性指标与官方入口状态。`}
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-10">
     <header class="max-w-3xl">
